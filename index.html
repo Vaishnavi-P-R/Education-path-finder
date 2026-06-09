@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PathForward — Find Your Next Step in Education</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F9F6EF;
+    --ink: #1A1A18;
+    --ink-soft: #4A4A45;
+    --ink-muted: #8A8A82;
+    --accent: #2D5B4F;
+    --accent-light: #E3EDE9;
+    --accent-mid: #4A8C7A;
+    --gold: #C4903A;
+    --gold-light: #FAF0DC;
+    --rose: #8C3A4A;
+    --rose-light: #F5E3E7;
+    --blue: #2A4A7A;
+    --blue-light: #E3EAFA;
+    --border: rgba(26,26,24,0.1);
+    --border-strong: rgba(26,26,24,0.2);
+    --radius: 12px;
+    --radius-lg: 20px;
+    --font-display: 'DM Serif Display', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(249,246,239,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+    padding: 0 clamp(1.5rem, 5vw, 4rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--accent);
+    color: white !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 100px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: #1E4035 !important; color: white !important; }
+
+  /* HERO */
+  .hero {
+    padding: clamp(4rem, 10vw, 8rem) clamp(1.5rem, 5vw, 4rem) clamp(2rem, 6vw, 4rem);
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--accent);
+    display: block;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    margin-bottom: 2.5rem;
+    max-width: 480px;
+  }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+    padding: 0.875rem 2rem;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #1E4035; transform: translateY(-1px); }
+  .btn-secondary {
+    color: var(--ink-soft);
+    padding: 0.875rem 1.5rem;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid var(--border-strong);
+    transition: all 0.2s;
+    display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .stat-card {
+    background: white;
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+  }
+  .stat-card.tall { grid-row: span 2; display: flex; flex-direction: column; justify-content: space-between; }
+  .stat-card.accent-bg { background: var(--accent); color: white; }
+  .stat-card.accent-bg .stat-label { color: rgba(255,255,255,0.7); }
+  .stat-number {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+  }
+  .stat-card.accent-bg .stat-number { color: white; }
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .stat-desc {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    margin-top: 0.75rem;
+  }
+  .stat-card.accent-bg .stat-desc { color: rgba(255,255,255,0.75); }
+  .field-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-bottom: 0.75rem;
+  }
+  .field-tag.green { background: var(--accent-light); color: var(--accent); }
+  .field-tag.gold { background: var(--gold-light); color: var(--gold); }
+  .field-tag.blue { background: var(--blue-light); color: var(--blue); }
+
+  /* FORM SECTION */
+  .section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem clamp(1.5rem, 5vw, 4rem);
+  }
+  .section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+  .section-header h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 0.75rem;
+  }
+  .section-header p {
+    font-size: 1rem;
+    color: var(--ink-soft);
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  .finder-card {
+    background: white;
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .form-row { margin-bottom: 1.5rem; }
+  .form-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.02em;
+  }
+  .form-input, .form-select, .form-textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--ink);
+    background: var(--cream);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(45,91,79,0.12);
+    background: white;
+  }
+  .form-textarea { min-height: 100px; resize: vertical; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .chip-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0.5rem; }
+  .chip {
+    padding: 0.4rem 0.9rem;
+    border-radius: 100px;
+    border: 1px solid var(--border-strong);
+    font-size: 0.83rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.18s;
+    background: white;
+    user-select: none;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .chip.active { background: var(--accent); color: white; border-color: var(--accent); }
+  .form-submit {
+    width: 100%;
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 100px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 0.5rem;
+  }
+  .form-submit:hover { background: #1E4035; transform: translateY(-1px); }
+  .form-submit:disabled { background: var(--ink-muted); transform: none; cursor: not-allowed; }
+
+  /* LOADING */
+  #loading-state {
+    display: none;
+    text-align: center;
+    padding: 3rem 0;
+  }
+  .spinner {
+    width: 40px; height: 40px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 1rem;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-text {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+  .loading-step {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    margin-top: 0.3rem;
+    font-style: italic;
+  }
+
+  /* RESULTS */
+  #results-section { display: none; }
+
+  .results-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 2.5rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .results-title {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .results-subtitle { font-size: 0.9rem; color: var(--ink-soft); margin-top: 0.25rem; }
+  .reset-btn {
+    background: none;
+    border: 1px solid var(--border-strong);
+    color: var(--ink-soft);
+    padding: 0.5rem 1.25rem;
+    border-radius: 100px;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.18s;
+    white-space: nowrap;
+  }
+  .reset-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .results-tabs {
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2rem;
+    overflow-x: auto;
+  }
+  .tab-btn {
+    padding: 0.7rem 1.25rem;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: all 0.18s;
+    white-space: nowrap;
+    margin-bottom: -1px;
+  }
+  .tab-btn:hover { color: var(--ink-soft); }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* PATH CARDS */
+  .paths-grid { display: grid; gap: 1.25rem; }
+  .path-card {
+    background: white;
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .path-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .path-card-top { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; }
+  .path-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .path-icon.green { background: var(--accent-light); }
+  .path-icon.gold { background: var(--gold-light); }
+  .path-icon.blue { background: var(--blue-light); }
+  .path-icon.rose { background: var(--rose-light); }
+  .path-card-meta { flex: 1; }
+  .path-card-title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+  }
+  .path-card-subtitle { font-size: 0.83rem; color: var(--ink-muted); font-weight: 500; }
+  .path-card-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 0.75rem; }
+  .badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+  .badge.green { background: var(--accent-light); color: var(--accent); }
+  .badge.gold { background: var(--gold-light); color: var(--gold); }
+  .badge.blue { background: var(--blue-light); color: var(--blue); }
+  .badge.rose { background: var(--rose-light); color: var(--rose); }
+  .path-card-body { font-size: 0.9rem; line-height: 1.65; color: var(--ink-soft); }
+  .path-divider { border: none; border-top: 0.5px solid var(--border); margin: 1rem 0; }
+  .path-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }
+  .path-detail-item { }
+  .path-detail-label { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); margin-bottom: 3px; }
+  .path-detail-val { font-size: 0.88rem; font-weight: 500; color: var(--ink); }
+
+  /* RESOURCE CARDS */
+  .resources-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+  .resource-card {
+    background: white;
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    text-decoration: none;
+    display: block;
+    transition: all 0.18s;
+  }
+  .resource-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .resource-type {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .resource-title { font-size: 0.95rem; font-weight: 600; color: var(--ink); margin-bottom: 0.4rem; }
+  .resource-desc { font-size: 0.83rem; color: var(--ink-soft); line-height: 1.55; margin-bottom: 0.75rem; }
+  .resource-link {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* COLLEGES */
+  .colleges-list { display: grid; gap: 1rem; }
+  .college-card {
+    background: white;
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1rem;
+    align-items: center;
+    transition: all 0.18s;
+  }
+  .college-card:hover { border-color: var(--accent); }
+  .college-rank {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--border-strong);
+    line-height: 1;
+    min-width: 32px;
+    text-align: center;
+  }
+  .college-name { font-size: 1rem; font-weight: 600; color: var(--ink); margin-bottom: 0.3rem; }
+  .college-meta { font-size: 0.83rem; color: var(--ink-muted); }
+  .college-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 0.5rem; }
+  .college-fit {
+    text-align: center;
+  }
+  .fit-score {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    color: var(--accent);
+  }
+  .fit-label { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); }
+
+  /* COURSES */
+  .courses-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+  .course-card {
+    background: white;
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    transition: all 0.18s;
+  }
+  .course-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .course-platform {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    color: var(--gold);
+  }
+  .course-title { font-size: 0.95rem; font-weight: 600; color: var(--ink); margin-bottom: 0.4rem; line-height: 1.35; }
+  .course-provider { font-size: 0.8rem; color: var(--ink-muted); margin-bottom: 0.75rem; }
+  .course-meta { display: flex; gap: 12px; font-size: 0.78rem; }
+  .course-meta span { color: var(--ink-muted); }
+  .course-meta strong { color: var(--ink-soft); }
+
+  /* FOOTER */
+  footer {
+    border-top: 0.5px solid var(--border);
+    padding: 2rem clamp(1.5rem, 5vw, 4rem);
+    text-align: center;
+    font-size: 0.83rem;
+    color: var(--ink-muted);
+    margin-top: 4rem;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-visual { display: none; }
+    .form-grid { grid-template-columns: 1fr; }
+    .college-card { grid-template-columns: auto 1fr; }
+    .college-fit { display: none; }
+    nav ul { display: none; }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.5s ease forwards; }
+  .fade-up-1 { animation-delay: 0.05s; opacity: 0; }
+  .fade-up-2 { animation-delay: 0.15s; opacity: 0; }
+  .fade-up-3 { animation-delay: 0.25s; opacity: 0; }
+
+  .error-msg {
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    color: #991B1B;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    margin-top: 1rem;
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">PathForward</a>
+  <ul class="nav-links">
+    <li><a href="#finder">Find Paths</a></li>
+    <li><a href="#how">How it Works</a></li>
+    <li><a href="#finder" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-eyebrow">AI-Powered Education Navigator</div>
+    <h1>Where will your education take you <em>next?</em></h1>
+    <p>Tell us where you are in your learning journey. Get personalised paths, curated resources, college recommendations and courses tailored to your goals.</p>
+    <div class="hero-actions">
+      <a href="#finder" class="btn-primary">Start Exploring →</a>
+      <a href="#how" class="btn-secondary">See how it works</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="stat-card tall accent-bg fade-up fade-up-1">
+      <div>
+        <div class="field-tag green" style="background:rgba(255,255,255,0.15); color:white;">AI-Curated</div>
+        <div class="stat-number" style="font-size:1.4rem; line-height:1.3;">Personalised<br>for You</div>
+      </div>
+      <div class="stat-desc">Every recommendation adapts to your background, goals, and learning style.</div>
+    </div>
+    <div class="stat-card fade-up fade-up-1">
+      <div class="stat-number">50+</div>
+      <div class="stat-label">Career Fields</div>
+    </div>
+    <div class="stat-card fade-up fade-up-2">
+      <div class="field-tag gold">Pathways</div>
+      <div class="stat-number">∞</div>
+      <div class="stat-label">Possibilities</div>
+    </div>
+    <div class="stat-card fade-up fade-up-3">
+      <div class="field-tag blue">Live</div>
+      <div class="stat-desc" style="margin:0;">From degree programs to online certifications — find what fits your life.</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" style="background: white; padding: 4rem 0;">
+  <div class="section">
+    <div class="section-header">
+      <h2>Three steps to your next chapter</h2>
+      <p>Our AI synthesises your background and goals to surface paths others in your position have thrived in.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; max-width: 900px; margin: 0 auto;">
+      <div style="padding: 1.5rem; border-radius: var(--radius-lg); background: var(--accent-light);">
+        <div style="font-family: var(--font-display); font-size: 2rem; color: var(--accent); margin-bottom: 0.75rem;">01</div>
+        <div style="font-weight: 600; color: var(--ink); margin-bottom: 0.5rem;">Tell us your starting point</div>
+        <div style="font-size: 0.875rem; color: var(--ink-soft); line-height: 1.6;">Your current education level, subjects you love, and where you'd like to end up.</div>
+      </div>
+      <div style="padding: 1.5rem; border-radius: var(--radius-lg); background: var(--gold-light);">
+        <div style="font-family: var(--font-display); font-size: 2rem; color: var(--gold); margin-bottom: 0.75rem;">02</div>
+        <div style="font-weight: 600; color: var(--ink); margin-bottom: 0.5rem;">AI maps your options</div>
+        <div style="font-size: 0.875rem; color: var(--ink-soft); line-height: 1.6;">We analyse thousands of programmes, courses and resources to match them to your profile.</div>
+      </div>
+      <div style="padding: 1.5rem; border-radius: var(--radius-lg); background: var(--blue-light);">
+        <div style="font-family: var(--font-display); font-size: 2rem; color: var(--blue); margin-bottom: 0.75rem;">03</div>
+        <div style="font-weight: 600; color: var(--ink); margin-bottom: 0.5rem;">Explore and take action</div>
+        <div style="font-size: 0.875rem; color: var(--ink-soft); line-height: 1.6;">Browse curated paths, colleges, free resources and courses—all in one place.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINDER FORM -->
+<section id="finder" class="section">
+  <div class="section-header">
+    <h2>Find your path</h2>
+    <p>Answer a few questions and let our AI guide you forward.</p>
+  </div>
+
+  <div class="finder-card" id="form-card">
+    <div class="form-grid">
+      <div class="form-row">
+        <label class="form-label" for="edu-level">Current education level</label>
+        <select id="edu-level" class="form-select">
+          <option value="">Select level…</option>
+          <option>High school (completing soon)</option>
+          <option>High school graduate</option>
+          <option>Some college / university</option>
+          <option>Bachelor's degree</option>
+          <option>Master's degree</option>
+          <option>Vocational / trade certificate</option>
+          <option>Working professional (no degree)</option>
+          <option>PhD / Doctoral</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label class="form-label" for="field">Field or subject area</label>
+        <input type="text" id="field" class="form-input" placeholder="e.g. Computer Science, Biology, Business…">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label class="form-label">Interests & strengths (select all that apply)</label>
+      <div class="chip-group" id="interests">
+        <div class="chip" data-val="technology">Technology</div>
+        <div class="chip" data-val="science">Science & Research</div>
+        <div class="chip" data-val="arts">Arts & Creativity</div>
+        <div class="chip" data-val="business">Business & Finance</div>
+        <div class="chip" data-val="healthcare">Healthcare & Medicine</div>
+        <div class="chip" data-val="engineering">Engineering</div>
+        <div class="chip" data-val="law">Law & Policy</div>
+        <div class="chip" data-val="education">Teaching & Education</div>
+        <div class="chip" data-val="environment">Environment & Sustainability</div>
+        <div class="chip" data-val="social">Social Sciences</div>
+        <div class="chip" data-val="maths">Mathematics & Data</div>
+        <div class="chip" data-val="writing">Writing & Communication</div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label class="form-label">Goals</label>
+      <div class="chip-group" id="goals">
+        <div class="chip" data-val="career-change">Career change</div>
+        <div class="chip" data-val="advance">Advance in current field</div>
+        <div class="chip" data-val="degree">Get a degree</div>
+        <div class="chip" data-val="online">Learn online / self-study</div>
+        <div class="chip" data-val="startup">Start a business</div>
+        <div class="chip" data-val="abroad">Study abroad</div>
+        <div class="chip" data-val="research">Do research</div>
+        <div class="chip" data-val="skills">Build specific skills</div>
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-row">
+        <label class="form-label" for="budget">Budget / time constraints</label>
+        <select id="budget" class="form-select">
+          <option value="">Select…</option>
+          <option>Free only</option>
+          <option>Low budget (under $1,000/yr)</option>
+          <option>Mid-range ($1,000–$15,000/yr)</option>
+          <option>High budget ($15,000+/yr)</option>
+          <option>No constraint</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label class="form-label" for="location">Preferred location</label>
+        <select id="location" class="form-select">
+          <option value="">Select…</option>
+          <option>India</option>
+          <option>United States</option>
+          <option>United Kingdom</option>
+          <option>Canada</option>
+          <option>Australia</option>
+          <option>Europe</option>
+          <option>Online / anywhere</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label class="form-label" for="extra">Anything else? (Optional)</label>
+      <textarea id="extra" class="form-textarea" placeholder="Tell us more — e.g. 'I'm a working parent with 10 hrs/week', 'I want a career that helps people', 'I already have 2 years experience in marketing'…"></textarea>
+    </div>
+
+    <div class="error-msg" id="error-msg">Please fill in at least your education level and field before searching.</div>
+
+    <button class="form-submit" id="submit-btn" onclick="submitForm()">Find my education path →</button>
+  </div>
+
+  <div id="loading-state">
+    <div class="spinner"></div>
+    <div class="loading-text">Mapping your personalised education path…</div>
+    <div class="loading-step" id="loading-step">Analysing your background</div>
+  </div>
+
+  <div id="results-section">
+    <div class="results-header">
+      <div>
+        <div class="results-title">Your personalised pathways</div>
+        <div class="results-subtitle" id="results-subtitle"></div>
+      </div>
+      <button class="reset-btn" onclick="resetForm()">← Start over</button>
+    </div>
+
+    <div class="results-tabs">
+      <button class="tab-btn active" onclick="switchTab('paths', this)">🗺 Career Paths</button>
+      <button class="tab-btn" onclick="switchTab('colleges', this)">🏛 College Recommendations</button>
+      <button class="tab-btn" onclick="switchTab('courses', this)">📚 Courses</button>
+      <button class="tab-btn" onclick="switchTab('resources', this)">🔗 Resources</button>
+    </div>
+
+    <div id="tab-paths" class="tab-content active">
+      <div class="paths-grid" id="paths-content"></div>
+    </div>
+    <div id="tab-colleges" class="tab-content">
+      <div class="colleges-list" id="colleges-content"></div>
+    </div>
+    <div id="tab-courses" class="tab-content">
+      <div class="courses-grid" id="courses-content"></div>
+    </div>
+    <div id="tab-resources" class="tab-content">
+      <div class="resources-grid" id="resources-content"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>PathForward — AI-powered education guidance. Recommendations are generated by AI and should complement, not replace, professional academic advice.</p>
+</footer>
+
+<script>
+document.querySelectorAll('.chip').forEach(chip => {
+  chip.addEventListener('click', () => chip.classList.toggle('active'));
+});
+
+const loadingSteps = [
+  'Analysing your background…',
+  'Mapping career trajectories…',
+  'Searching programmes & colleges…',
+  'Curating courses & resources…',
+  'Preparing your report…'
+];
+
+let stepInterval;
+
+function getFormData() {
+  const level = document.getElementById('edu-level').value;
+  const field = document.getElementById('field').value;
+  const interests = [...document.querySelectorAll('#interests .chip.active')].map(c => c.dataset.val);
+  const goals = [...document.querySelectorAll('#goals .chip.active')].map(c => c.dataset.val);
+  const budget = document.getElementById('budget').value;
+  const location = document.getElementById('location').value;
+  const extra = document.getElementById('extra').value;
+  return { level, field, interests, goals, budget, location, extra };
+}
+
+function showError(msg) {
+  const el = document.getElementById('error-msg');
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+function hideError() {
+  document.getElementById('error-msg').style.display = 'none';
+}
+
+async function submitForm() {
+  hideError();
+  const data = getFormData();
+  if (!data.level || !data.field) {
+    showError('Please fill in at least your education level and field before searching.');
+    return;
+  }
+
+  document.getElementById('form-card').style.display = 'none';
+  document.getElementById('results-section').style.display = 'none';
+  document.getElementById('loading-state').style.display = 'block';
+
+  let stepIdx = 0;
+  document.getElementById('loading-step').textContent = loadingSteps[0];
+  stepInterval = setInterval(() => {
+    stepIdx = (stepIdx + 1) % loadingSteps.length;
+    document.getElementById('loading-step').textContent = loadingSteps[stepIdx];
+  }, 1800);
+
+  const prompt = buildPrompt(data);
+
+  try {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 4000,
+        system: `You are an expert education and career counsellor. Always respond with ONLY valid JSON, no markdown fences, no preamble. Use this exact schema:
+{
+  "summary": "2-sentence summary of the user's profile and recommendations",
+  "paths": [
+    {
+      "title": "Path name",
+      "subtitle": "e.g. 2–4 years",
+      "icon": "emoji",
+      "color": "green|gold|blue|rose",
+      "badges": [{"label": "...", "color": "green|gold|blue|rose"}],
+      "description": "2–3 sentences describing this path and why it suits them",
+      "duration": "e.g. 2 years",
+      "cost": "e.g. $5,000–$20,000",
+      "outcome": "e.g. Data Scientist",
+      "difficulty": "e.g. Moderate"
+    }
+  ],
+  "colleges": [
+    {
+      "name": "College name",
+      "location": "City, Country",
+      "type": "e.g. Public Research University",
+      "fit": "A|A+|B+|B",
+      "tags": ["Scholarship available", "Strong CS dept"],
+      "note": "1 sentence on why this college fits the user"
+    }
+  ],
+  "courses": [
+    {
+      "title": "Course title",
+      "platform": "Coursera|edX|Udemy|MIT OCW|Khan Academy|LinkedIn Learning|NPTEL|Swayam|YouTube",
+      "provider": "e.g. Stanford University",
+      "duration": "e.g. 8 weeks",
+      "level": "Beginner|Intermediate|Advanced",
+      "free": true|false,
+      "url": "https://..."
+    }
+  ],
+  "resources": [
+    {
+      "title": "Resource name",
+      "type": "Website|Community|Book|Tool|Scholarship|Newsletter",
+      "description": "1 sentence",
+      "url": "https://...",
+      "color": "green|gold|blue|rose"
+    }
+  ]
+}
+Return 4–5 paths, 5–6 colleges, 8–10 courses, 8–10 resources. Tailor everything specifically to the user's inputs.`,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+
+    const apiData = await response.json();
+    clearInterval(stepInterval);
+
+    if (!apiData.content || !apiData.content[0]) throw new Error('No response from API');
+
+    const text = apiData.content.map(b => b.text || '').join('');
+    const clean = text.replace(/```json|```/g, '').trim();
+    const result = JSON.parse(clean);
+
+    renderResults(result, data);
+  } catch (err) {
+    clearInterval(stepInterval);
+    document.getElementById('loading-state').style.display = 'none';
+    document.getElementById('form-card').style.display = 'block';
+    showError('Something went wrong generating your recommendations. Please try again.');
+    console.error(err);
+  }
+}
+
+function buildPrompt(d) {
+  return `Education level: ${d.level}
+Field/subject: ${d.field}
+Interests: ${d.interests.join(', ') || 'not specified'}
+Goals: ${d.goals.join(', ') || 'not specified'}
+Budget: ${d.budget || 'not specified'}
+Preferred location: ${d.location || 'not specified'}
+Additional context: ${d.extra || 'none'}
+
+Please provide comprehensive, personalised education path recommendations for this profile.`;
+}
+
+function renderResults(result, data) {
+  document.getElementById('loading-state').style.display = 'none';
+  document.getElementById('results-section').style.display = 'block';
+  document.getElementById('results-subtitle').textContent = result.summary || '';
+
+  renderPaths(result.paths || []);
+  renderColleges(result.colleges || []);
+  renderCourses(result.courses || []);
+  renderResources(result.resources || []);
+
+  document.getElementById('results-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+const colorMap = {
+  green: { icon: 'green', badge: 'green' },
+  gold: { icon: 'gold', badge: 'gold' },
+  blue: { icon: 'blue', badge: 'blue' },
+  rose: { icon: 'rose', badge: 'rose' }
+};
+
+function renderPaths(paths) {
+  const container = document.getElementById('paths-content');
+  container.innerHTML = paths.map((p, i) => `
+    <div class="path-card fade-up" style="animation-delay:${i * 0.07}s">
+      <div class="path-card-top">
+        <div class="path-icon ${p.color || 'green'}">${p.icon || '🎓'}</div>
+        <div class="path-card-meta">
+          <div class="path-card-title">${esc(p.title)}</div>
+          <div class="path-card-subtitle">${esc(p.subtitle || '')}</div>
+        </div>
+      </div>
+      <div class="path-card-badges">
+        ${(p.badges || []).map(b => `<span class="badge ${b.color || 'green'}">${esc(b.label)}</span>`).join('')}
+      </div>
+      <div class="path-card-body">${esc(p.description)}</div>
+      <hr class="path-divider">
+      <div class="path-details">
+        <div class="path-detail-item"><div class="path-detail-label">Duration</div><div class="path-detail-val">${esc(p.duration || '—')}</div></div>
+        <div class="path-detail-item"><div class="path-detail-label">Typical cost</div><div class="path-detail-val">${esc(p.cost || '—')}</div></div>
+        <div class="path-detail-item"><div class="path-detail-label">Outcome</div><div class="path-detail-val">${esc(p.outcome || '—')}</div></div>
+        <div class="path-detail-item"><div class="path-detail-label">Difficulty</div><div class="path-detail-val">${esc(p.difficulty || '—')}</div></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderColleges(colleges) {
+  const container = document.getElementById('colleges-content');
+  container.innerHTML = colleges.map((c, i) => `
+    <div class="college-card">
+      <div class="college-rank">${String(i + 1).padStart(2, '0')}</div>
+      <div>
+        <div class="college-name">${esc(c.name)}</div>
+        <div class="college-meta">${esc(c.location)} · ${esc(c.type || '')}</div>
+        <div class="college-tags">
+          ${(c.tags || []).map(t => `<span class="badge green">${esc(t)}</span>`).join('')}
+        </div>
+        <div style="font-size:0.83rem; color: var(--ink-soft); margin-top:0.4rem;">${esc(c.note || '')}</div>
+      </div>
+      <div class="college-fit">
+        <div class="fit-score">${esc(c.fit || '—')}</div>
+        <div class="fit-label">Match</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderCourses(courses) {
+  const container = document.getElementById('courses-content');
+  container.innerHTML = courses.map((c, i) => `
+    <div class="course-card fade-up" style="animation-delay:${i * 0.05}s">
+      <div class="course-platform">${esc(c.platform)}</div>
+      <div class="course-title"><a href="${esc(c.url || '#')}" target="_blank" style="text-decoration:none; color:inherit;">${esc(c.title)}</a></div>
+      <div class="course-provider">${esc(c.provider || '')}</div>
+      <div class="course-meta">
+        <span><strong>${esc(c.level || '')}</strong></span>
+        <span>${esc(c.duration || '')}</span>
+        <span style="color: ${c.free ? 'var(--accent)' : 'var(--gold)'}; font-weight:600;">${c.free ? 'Free' : 'Paid'}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderResources(resources) {
+  const container = document.getElementById('resources-content');
+  const typeColors = { Website: 'blue', Community: 'green', Book: 'gold', Tool: 'rose', Scholarship: 'gold', Newsletter: 'blue' };
+  container.innerHTML = resources.map((r, i) => `
+    <a href="${esc(r.url || '#')}" target="_blank" class="resource-card fade-up" style="animation-delay:${i * 0.05}s">
+      <div class="resource-type" style="color: var(--${r.color === 'gold' ? 'gold' : r.color === 'rose' ? 'rose' : r.color === 'blue' ? 'blue' : 'accent'})">${esc(r.type)}</div>
+      <div class="resource-title">${esc(r.title)}</div>
+      <div class="resource-desc">${esc(r.description)}</div>
+      <div class="resource-link">Visit →</div>
+    </a>
+  `).join('');
+}
+
+function switchTab(tabName, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + tabName).classList.add('active');
+}
+
+function resetForm() {
+  document.getElementById('results-section').style.display = 'none';
+  document.getElementById('form-card').style.display = 'block';
+  document.getElementById('finder').scrollIntoView({ behavior: 'smooth' });
+}
+
+function esc(str) {
+  if (!str) return '';
+  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+</script>
+</body>
+</html>
